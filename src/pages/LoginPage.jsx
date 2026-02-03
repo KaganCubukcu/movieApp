@@ -1,12 +1,29 @@
-import { Box, Typography, Button, Container, Paper } from '@mui/material'
+import { Box, Typography, Button, Container, Paper, TextField } from '@mui/material'
 import { useNavigate } from 'react-router-dom'
+import { useFormik } from 'formik'
+import * as Yup from 'yup'
+
+const validationSchema = Yup.object({
+    email: Yup.string().email('Enter a valid email').required('Email is required'),
+    password: Yup.string()
+        .min(6, 'Password should be of minimum 6 characters length')
+        .required('Password is required'),
+})
 
 const LoginPage = () => {
     const navigate = useNavigate()
 
-    const handleLogin = () => {
-        navigate('/dashboard')
-    }
+    const formik = useFormik({
+        initialValues: {
+            email: '',
+            password: '',
+        },
+        validationSchema: validationSchema,
+        onSubmit: (values) => {
+            console.log('Form values', values)
+            navigate('/dashboard')
+        },
+    })
 
     return (
         <Container maxWidth='sm'>
@@ -20,23 +37,55 @@ const LoginPage = () => {
                 }}
             >
                 <Paper elevation={3} sx={{ p: 4, width: '100%', borderRadius: 2 }}>
-                    <Typography component='h1' variant='h5' align='center' gutterBottom>
-                        Movie App Login
+                    <Typography component='h1' variant='h4' align='center' gutterBottom fontWeight='bold'>
+                        Movie App
                     </Typography>
-                    <Box sx={{ mt: 1 }}>
-                        <Typography variant='body2' color='text.secondary' align='center' sx={{ mb: 3 }}>
-                            This is a static login page. No password is required.
-                        </Typography>
-                        <Button
+                    <Typography variant='body1' align='center' color='text.secondary' sx={{ mb: 3 }}>
+                        Sign in to manage your collection
+                    </Typography>
+
+                    <form onSubmit={formik.handleSubmit}>
+                        <TextField
                             fullWidth
-                            variant='contained'
+                            id='email'
+                            name='email'
+                            label='Email Address'
+                            margin='normal'
+                            value={formik.values.email}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.email && Boolean(formik.errors.email)}
+                            helperText={formik.touched.email && formik.errors.email}
+                        />
+                        <TextField
+                            fullWidth
+                            id='password'
+                            name='password'
+                            label='Password'
+                            type='password'
+                            margin='normal'
+                            value={formik.values.password}
+                            onChange={formik.handleChange}
+                            onBlur={formik.handleBlur}
+                            error={formik.touched.password && Boolean(formik.errors.password)}
+                            helperText={formik.touched.password && formik.errors.password}
+                        />
+                        <Button
                             color='primary'
+                            variant='contained'
+                            fullWidth
+                            type='submit'
                             size='large'
-                            onClick={handleLogin}
-                            sx={{ py: 1.5 }}
+                            sx={{ mt: 3, py: 1.5, fontWeight: 'bold' }}
                         >
                             Sign In
                         </Button>
+                    </form>
+
+                    <Box sx={{ mt: 3 }}>
+                        <Typography variant='body2' color='text.secondary' align='center'>
+                            Hint: You can use any email and 6+ char password.
+                        </Typography>
                     </Box>
                 </Paper>
             </Box>
