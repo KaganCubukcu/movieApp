@@ -1,8 +1,9 @@
 import { Card, CardContent, CardMedia, Typography, Box, IconButton, Tooltip, Chip } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
+import EditIcon from '@mui/icons-material/Edit'
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 
-const MovieCard = ({ movie, onDelete, provided, isDragging }) => {
+const MovieCard = ({ movie, onDelete, onEdit, provided, isDragging }) => {
     return (
         <Card
             ref={provided.innerRef}
@@ -40,11 +41,11 @@ const MovieCard = ({ movie, onDelete, provided, isDragging }) => {
             <CardMedia
                 component='img'
                 height='200'
-                image={movie.poster}
+                image={movie.poster || 'https://placehold.co/600x400/000000/FFFFFF/png?text=No+Poster'}
                 alt={movie.title}
                 sx={{ objectFit: 'cover' }}
             />
-            <CardContent sx={{ flexGrow: 1, pt: 2 }}>
+            <CardContent sx={{ flexGrow: 1, pt: 2, display: 'flex', flexDirection: 'column' }}>
                 <Typography gutterBottom variant='h6' component='h3' noWrap sx={{ fontWeight: 600 }}>
                     {movie.title}
                 </Typography>
@@ -56,7 +57,16 @@ const MovieCard = ({ movie, onDelete, provided, isDragging }) => {
                         <Chip key={g} label={g} size='small' variant='outlined' sx={{ fontSize: '0.7rem' }} />
                     ))}
                 </Box>
-                <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 'auto' }}>
+                <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 'auto', gap: 1 }}>
+                    <Tooltip title='Edit'>
+                        <IconButton
+                            onClick={() => onEdit(movie)}
+                            color='primary'
+                            size='small'
+                        >
+                            <EditIcon />
+                        </IconButton>
+                    </Tooltip>
                     <Tooltip title='Delete'>
                         <IconButton
                             onClick={() => onDelete(movie.id)}

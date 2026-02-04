@@ -10,11 +10,12 @@ import {
     Tooltip,
 } from '@mui/material'
 import DeleteIcon from '@mui/icons-material/Delete'
+import EditIcon from '@mui/icons-material/Edit'
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import { useMovies } from '../../context/MovieContext'
 
-const DraggableRow = ({ movie, index, onDelete }) => {
+const DraggableRow = ({ movie, index, onDelete, onEdit }) => {
     return (
         <Draggable draggableId={movie.id} index={index}>
             {(provided, snapshot) => (
@@ -36,6 +37,11 @@ const DraggableRow = ({ movie, index, onDelete }) => {
                     <TableCell>{movie.year}</TableCell>
                     <TableCell>{movie.genre.join(', ')}</TableCell>
                     <TableCell align='right'>
+                        <Tooltip title='Edit'>
+                            <IconButton onClick={() => onEdit(movie)} color='primary' size='small' sx={{ mr: 1 }}>
+                                <EditIcon />
+                            </IconButton>
+                        </Tooltip>
                         <Tooltip title='Delete'>
                             <IconButton onClick={() => onDelete(movie.id)} color='error' size='small'>
                                 <DeleteIcon />
@@ -48,7 +54,7 @@ const DraggableRow = ({ movie, index, onDelete }) => {
     )
 }
 
-const MovieTable = ({ onDelete }) => {
+const MovieTable = ({ onDelete, onEdit }) => {
     const { movies, reorderMovies } = useMovies()
 
     const onDragEnd = (result) => {
@@ -79,6 +85,7 @@ const MovieTable = ({ onDelete }) => {
                                         movie={movie}
                                         index={index}
                                         onDelete={onDelete}
+                                        onEdit={onEdit}
                                     />
                                 ))}
                                 {provided.placeholder}

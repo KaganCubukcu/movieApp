@@ -1,9 +1,9 @@
-import { Grid, Box } from '@mui/material'
+import { Box } from '@mui/material'
 import { DragDropContext, Droppable, Draggable } from '@hello-pangea/dnd'
 import { useMovies } from '../../context/MovieContext'
 import MovieCard from './MovieCard'
 
-const MovieCardList = ({ onDelete }) => {
+const MovieCardList = ({ onDelete, onEdit }) => {
     const { movies, reorderMovies } = useMovies()
 
     const onDragEnd = (result) => {
@@ -35,6 +35,7 @@ const MovieCardList = ({ onDelete }) => {
                                     <MovieCard
                                         movie={movie}
                                         onDelete={onDelete}
+                                        onEdit={onEdit}
                                         provided={provided}
                                         isDragging={snapshot.isDragging}
                                     />
