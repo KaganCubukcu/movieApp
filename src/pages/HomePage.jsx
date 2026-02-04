@@ -1,18 +1,46 @@
-import { Container, Typography, Box, Paper } from '@mui/material'
+import { useState } from 'react'
+import { Container, Box } from '@mui/material'
+import ViewToggle from '../components/movies/ViewToggle'
+import MovieTable from '../components/movies/MovieTable'
+import MovieCardList from '../components/movies/MovieCardList'
+import DeleteConfirm from '../components/movies/DeleteConfirm'
+import { useMovies } from '../context/MovieContext'
 
 const HomePage = () => {
+    const { viewMode, movies, deleteMovie } = useMovies()
+    const [deleteId, setDeleteId] = useState(null)
+
+    const handleDeleteClick = (id) => {
+        setDeleteId(id)
+    }
+
+    const handleDeleteConfirm = () => {
+        if (deleteId) {
+            deleteMovie(deleteId)
+            setDeleteId(null)
+        }
+    }
+
+    const selectedMovie = movies.find((m) => m.id === deleteId)
+
     return (
         <Container maxWidth='lg' sx={{ mt: 4, mb: 4 }}>
-            <Box sx={{ display: 'flex', justifyContent: 'center', alignItems: 'center', mb: 3 }}>
-                <Typography variant='h4' component='h1'>
-                    Movie Management
-                </Typography>
+            <ViewToggle />
+
+            <Box sx={{ mt: 2 }}>
+                {viewMode === 'table' ? (
+                    <MovieTable onDelete={handleDeleteClick} />
+                ) : (
+                    <MovieCardList onDelete={handleDeleteClick} />
+                )}
             </Box>
-            <Paper sx={{ p: 4, textAlign: 'center' }}>
-                <Typography variant='h6' color='text.secondary'>
-                    Movies will be listed, added, and edited here.
-                </Typography>
-            </Paper>
+
+            <DeleteConfirm
+                open={Boolean(deleteId)}
+                onClose={() => setDeleteId(null)}
+                onConfirm={handleDeleteConfirm}
+                movieTitle={selectedMovie?.title || ''}
+            />
         </Container>
     )
 }

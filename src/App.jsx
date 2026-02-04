@@ -3,6 +3,7 @@ import { CssBaseline, ThemeProvider, createTheme } from '@mui/material'
 import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import Layout from './components/common/Layout'
+import { MovieProvider } from './context/MovieContext'
 
 const theme = createTheme({
   palette: {
@@ -23,19 +24,21 @@ function App() {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <BrowserRouter>
-        <Routes>
-          <Route path='/login' element={<LoginPage />} />
-          <Route
-            path='/dashboard'
-            element={
-              <Layout>
-                <HomePage />
-              </Layout>
-            }
-          />
-          <Route path='/' element={<Navigate to='/login' replace />} />
-          <Route path='*' element={<Navigate to='/login' replace />} />
-        </Routes>
+        <MovieProvider>
+          <Routes>
+            <Route path='/login' element={<LoginPage />} />
+            <Route
+              path='/dashboard'
+              element={
+                <Layout>
+                  <HomePage />
+                </Layout>
+              }
+            />
+            <Route path='/' element={<Navigate to='/login' replace />} />
+            <Route path='*' element={<Navigate to='/login' replace />} />
+          </Routes>
+        </MovieProvider>
       </BrowserRouter>
     </ThemeProvider>
   )
