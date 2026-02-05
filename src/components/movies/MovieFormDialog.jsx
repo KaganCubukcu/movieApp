@@ -7,13 +7,10 @@ import {
     Button,
     TextField,
     Box,
-    FormControl,
-    InputLabel,
-    Select,
-    MenuItem,
-    OutlinedInput,
+    Autocomplete,
     Chip,
     FormHelperText,
+    Typography,
 } from '@mui/material'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
@@ -28,7 +25,7 @@ const validationSchema = Yup.object({
         .max(new Date().getFullYear(), 'Year cannot be in the future'),
     genre: Yup.array().min(1, 'Select at least one genre').required('Genre is required'),
     description: Yup.string(),
-    poster: Yup.string().url('Enter a valid URL'),
+    poster: Yup.string(),
 })
 
 const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
@@ -62,6 +59,17 @@ const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
             formik.resetForm()
         }
     }, [movie, mode, open])
+
+    const handleFileChange = (event) => {
+        const file = event.target.files[0]
+        if (file) {
+            const reader = new FileReader()
+            reader.onloadend = () => {
+                formik.setFieldValue('poster', reader.result)
+            }
+            reader.readAsDataURL(file)
+        }
+    }
 
     return (
         <Dialog open={open} onClose={onClose} maxWidth='sm' fullWidth>
@@ -108,46 +116,65 @@ const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
                             helperText={formik.touched.year && formik.errors.year}
                         />
 
-                        <FormControl fullWidth error={formik.touched.genre && Boolean(formik.errors.genre)}>
-                            <InputLabel id='genre-label'>Genres</InputLabel>
-                            <Select
-                                labelId='genre-label'
-                                id='genre'
-                                name='genre'
-                                multiple
-                                value={formik.values.genre}
-                                onChange={formik.handleChange}
-                                onBlur={formik.handleBlur}
-                                input={<OutlinedInput label='Genres' />}
-                                renderValue={(selected) => (
-                                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
-                                        {selected.map((value) => (
-                                            <Chip key={value} label={value} size='small' />
-                                        ))}
-                                    </Box>
-                                )}
-                            >
-                                {GENRES.map((name) => (
-                                    <MenuItem key={name} value={name}>
-                                        {name}
-                                    </MenuItem>
-                                ))}
-                            </Select>
-                            <FormHelperText>{formik.touched.genre && formik.errors.genre}</FormHelperText>
-                        </FormControl>
-
-                        <TextField
-                            fullWidth
-                            id='poster'
-                            name='poster'
-                            label='Poster URL (Optional)'
-                            value={formik.values.poster}
-                            onChange={formik.handleChange}
-                            onBlur={formik.handleBlur}
-                            error={formik.touched.poster && Boolean(formik.errors.poster)}
-                            helperText={formik.touched.poster && formik.errors.poster}
-                            placeholder='https://example.com/poster.jpg'
+                        <Autocomplete
+                            multiple
+                            id='genre'
+                            options={GENRES}
+                            freeSolo
+                            value={formik.values.genre}
+                            onChange={(event, newValue) => {
+                                formik.setFieldValue('genre', newValue)
+                            }}
+                            renderTags={(value, getTagProps) =>
+                                value.map((option, index) => {
+                                    const { key, ...tagProps } = getTagProps({ index });
+                                    return <Chip key={key} variant="outlined" label={option} {...tagProps} />;
+                                })
+                            }
+                            renderInput={(params) => (
+                                <TextField
+                                    {...params}
+                                    label='Genres'
+                                    placeholder='Select or type genre'
+                                    error={formik.touched.genre && Boolean(formik.errors.genre)}
+                                    helperText={formik.touched.genre && formik.errors.genre}
+                                />
+                            )}
                         />
+
+                        <Box sx={{ border: '1px solid #c4c4c4', borderRadius: 1, p: 2 }}>
+                            <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+                                <Button
+                                    variant="outlined"
+                                    component="label"
+                                >
+                                    Upload Poster
+                                    <input
+                                        type="file"
+                                        hidden
+                                        accept="image/*"
+                                        onChange={handleFileChange}
+                                    />
+                                </Button>
+                                {formik.values.poster && (
+                                    <Typography variant="body2" noWrap sx={{ maxWidth: 200 }}>
+                                        Image selected
+                                    </Typography>
+                                )}
+                            </Box>
+                            {formik.touched.poster && formik.errors.poster && (
+                                <FormHelperText error>{formik.errors.poster}</FormHelperText>
+                            )}
+                            {formik.values.poster && (
+                                <Box sx={{ mt: 2, textAlign: 'center' }}>
+                                    <img
+                                        src={formik.values.poster}
+                                        alt="Preview"
+                                        style={{ maxHeight: 150, borderRadius: 4, maxWidth: '100%' }}
+                                    />
+                                </Box>
+                            )}
+                        </Box>
 
                         <TextField
                             fullWidth

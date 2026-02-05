@@ -3,28 +3,37 @@ import DeleteIcon from '@mui/icons-material/Delete'
 import EditIcon from '@mui/icons-material/Edit'
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator'
 
-const MovieCard = ({ movie, onDelete, onEdit, provided, isDragging }) => {
+const MovieCard = ({
+    movie,
+    onDelete,
+    onEdit,
+    setNodeRef,
+    dragStyle,
+    dragHandleListeners,
+    dragHandleAttributes,
+    isDragging,
+}) => {
     return (
         <Card
-            ref={provided.innerRef}
-            {...provided.draggableProps}
+            ref={setNodeRef}
             sx={{
                 height: '100%',
                 display: 'flex',
                 flexDirection: 'column',
                 position: 'relative',
                 transition: 'box-shadow 0.2s',
+                ...dragStyle,
                 ...(isDragging && {
                     boxShadow: 6,
                 }),
                 '&:hover': {
                     boxShadow: 4,
                 },
-                ...provided.draggableProps.style,
             }}
         >
             <Box
-                {...provided.dragHandleProps}
+                {...dragHandleListeners}
+                {...dragHandleAttributes}
                 sx={{
                     position: 'absolute',
                     top: 8,
