@@ -5,6 +5,7 @@ import MovieTable from '../components/movies/MovieTable'
 import MovieCardList from '../components/movies/MovieCardList'
 import DeleteConfirm from '../components/movies/DeleteConfirm'
 import MovieFormDialog from '../components/movies/MovieFormDialog'
+import AnalyticsDashboard from '../components/analytics/AnalyticsDashboard'
 import { useMovies } from '../context/MovieContext'
 import AddIcon from '@mui/icons-material/Add'
 
@@ -82,6 +83,8 @@ const HomePage = () => {
                 movie={editingMovie}
                 mode={editingMovie ? 'edit' : 'add'}
             />
+
+            <AnalyticsDashboard />
         </Container>
     )
 }
