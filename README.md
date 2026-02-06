@@ -1,16 +1,54 @@
-# React + Vite
+# 🎬 Movie App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A movie management dashboard built with React 19 and Material UI. Manage movie lists, view statistics, and sort items with drag-and-drop.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- 🔐 **Login**: Any valid email + 6 character password
+- 📊 **Dashboard & Analytics**: Visualized movie data with ApexCharts
+- 📋 **Movie Management**: CRUD operations, Table/Card views, Drag & Drop sorting
+- 📱 **Responsive Design**: Works on mobile and desktop
+- 🎨 **Modern UI**: Material UI v7 components
 
-## React Compiler
+## 🛠️ Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend**: React 19, Vite
+- **Styling**: Material UI
+- **Routing**: React Router Dom v7
+- **State**: React Context API
+- **Forms**: Formik, Yup
+- **Charts**: ApexCharts
+- **Drag & Drop**: @dnd-kit
 
-## Expanding the ESLint configuration
+## 🚀 Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Installation
+
+```bash
+git clone https://github.com/username/movieApp.git
+cd movieApp
+npm install
+npm run dev
+```
+
+App runs at `http://localhost:5173`
+
+## 📁 Project Structure
+
+```
+src/
+├── components/     # UI components (analytics, common, movies)
+├── context/        # State management (MovieContext)
+├── pages/          # HomePage, LoginPage
+├── utils/          # Helpers and mock data
+└── App.jsx         # Routes and theme
+```
+
+## 📜 Commands
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run lint` | Run ESLint |
+| `npm run format` | Format with Prettier |
