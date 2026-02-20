@@ -2,6 +2,8 @@ import { Box, Typography, Button, Container, Paper, TextField } from '@mui/mater
 import { useNavigate } from 'react-router-dom'
 import { useFormik } from 'formik'
 import * as Yup from 'yup'
+import { useAuth } from '../context/AuthContext'
+import { useState } from 'react'
 
 const validationSchema = Yup.object({
     email: Yup.string().email('Enter a valid email').required('Email is required'),
@@ -11,7 +13,9 @@ const validationSchema = Yup.object({
 })
 
 const LoginPage = () => {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
+    const { login } = useAuth();
+    const [loginError, setLoginError] = useState(null);
 
     const formik = useFormik({
         initialValues: {
@@ -19,9 +23,17 @@ const LoginPage = () => {
             password: '',
         },
         validationSchema: validationSchema,
-        onSubmit: (values) => {
-            console.log('Form values', values)
-            navigate('/dashboard')
+        onSubmit: async (values) => {
+            try {
+                setLoginError(null);
+                await login({ email: values.email, password: values.password });
+
+                navigate('/dashboard', { replace: true });
+            } catch (error) {
+                setLoginError(
+                    error.response?.data?.message || "Login failed. Please try again."
+                );
+            }
         },
     })
 

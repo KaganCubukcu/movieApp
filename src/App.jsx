@@ -4,6 +4,7 @@ import LoginPage from './pages/LoginPage'
 import HomePage from './pages/HomePage'
 import Layout from './components/common/Layout'
 import { MovieProvider } from './context/MovieContext'
+import ProtectedRoute from './components/common/ProtectedRoute'
 
 const theme = createTheme({
   palette: {
@@ -30,9 +31,11 @@ function App() {
             <Route
               path='/dashboard'
               element={
-                <Layout>
-                  <HomePage />
-                </Layout>
+                <ProtectedRoute>
+                  <Layout>
+                    <HomePage />
+                  </Layout>
+                </ProtectedRoute>
               }
             />
             <Route path='/' element={<Navigate to='/login' replace />} />
