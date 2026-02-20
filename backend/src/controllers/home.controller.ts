@@ -1,5 +1,5 @@
-import { type Request, type Response } from "express";
+import { type Request, type Response } from 'express'
 
 export const getHome = (req: Request, res: Response) => {
-    res.send("MovieApp API is running! 🎬");
-};
+  res.send('MovieApp API is running! 🎬')
+}

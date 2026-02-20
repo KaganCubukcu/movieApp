@@ -1,9 +1,14 @@
-import { Router } from "express";
-import { addMovie, deleteUserMovie, getUserMovies, updateUserMovie } from "../../controllers/movie/movie.controller.js";
-import { authenticateToken } from "../../middlewares/auth.middleware.js";
-import { updateMovie } from "../../services/movie.service.js";
+import { Router } from 'express'
+import {
+  addMovie,
+  deleteUserMovie,
+  getUserMovies,
+  updateUserMovie,
+} from '../../controllers/movie/movie.controller.js'
+import { authenticateToken } from '../../middlewares/auth.middleware.js'
+import { updateMovie } from '../../services/movie.service.js'
 
-const router = Router();
+const router = Router()
 
 /**
  * @swagger
@@ -29,7 +34,7 @@ const router = Router();
  *       201:
  *         description: Movie added successfully
  */
-router.post("/", authenticateToken, addMovie);
+router.post('/', authenticateToken, addMovie)
 
 /**
  * @swagger
@@ -43,7 +48,7 @@ router.post("/", authenticateToken, addMovie);
  *       200:
  *         description: List of movies
  */
-router.get("/", authenticateToken, getUserMovies);
+router.get('/', authenticateToken, getUserMovies)
 
 /**
  * @swagger
@@ -63,7 +68,7 @@ router.get("/", authenticateToken, getUserMovies);
  *       200:
  *         description: Movie deleted
  */
-router.delete("/:id", authenticateToken, deleteUserMovie);
+router.delete('/:id', authenticateToken, deleteUserMovie)
 
 /**
  * @swagger
@@ -98,6 +103,6 @@ router.delete("/:id", authenticateToken, deleteUserMovie);
  *       404:
  *         description: Movie not found or unauthorized
  */
-router.put("/:id", authenticateToken, updateUserMovie);
+router.put('/:id', authenticateToken, updateUserMovie)
 
-export default router;
+export default router

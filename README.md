@@ -15,12 +15,14 @@ A professional movie management dashboard upgraded to a **Fullstack Application*
 ## 🛠️ Tech Stack
 
 ### Frontend
+
 - **Framework**: React 19, Vite
 - **UI/Components**: Material UI v7, @dnd-kit
 - **Charts**: ApexCharts
 - **State/Forms**: React Context API, Formik, Yup
 
 ### Backend
+
 - **Environment**: Node.js, TypeScript
 - **Framework**: Express.js
 - **Database**: PostgreSQL (via Docker)
@@ -30,12 +32,15 @@ A professional movie management dashboard upgraded to a **Fullstack Application*
 ## 🚀 Fullstack Setup
 
 ### 1. Database (Docker)
+
 Ensure Docker is installed and run:
+
 ```bash
 docker-compose up -d
 ```
 
 ### 2. Backend Installation
+
 ```bash
 cd backend
 npm install
@@ -43,9 +48,11 @@ npm install
 npm run db:init   # Initialize database tables
 npm run dev       # Start backend at http://localhost:5001
 ```
-*Live API Docs: http://localhost:5001/api-docs*
+
+_Live API Docs: http://localhost:5001/api-docs_
 
 ### 3. Frontend Installation (Root)
+
 ```bash
 # In the root directory
 npm install
