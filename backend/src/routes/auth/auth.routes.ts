@@ -1,10 +1,9 @@
-import { Router } from "express";
-import { register } from "../../controllers/auth/auth.controller.js"
-import { login } from "../../controllers/auth/auth.controller.js";
-import { authenticateToken } from "../../middlewares/auth.middleware.js";
+import { Router } from 'express'
+import { register } from '../../controllers/auth/auth.controller.js'
+import { login } from '../../controllers/auth/auth.controller.js'
+import { authenticateToken } from '../../middlewares/auth.middleware.js'
 
-const router = Router();
-
+const router = Router()
 
 /**
  * @swagger
@@ -36,7 +35,7 @@ const router = Router();
  *         description: Bad request
  */
 
-router.post("/register", register)
+router.post('/register', register)
 
 /**
  * @swagger
@@ -64,8 +63,7 @@ router.post("/register", register)
  *       401:
  *         description: Invalid credentials
  */
-router.post("/login", login);
-
+router.post('/login', login)
 
 /**
  * @swagger
@@ -81,11 +79,11 @@ router.post("/login", login);
  *       401:
  *         description: Unauthorized
  */
-router.get("/me", authenticateToken, (req: any, res) => {
-    res.json({
-        message: "This is a protected route!",
-        user: req.user
-    })
-});
+router.get('/me', authenticateToken, (req: any, res) => {
+  res.json({
+    message: 'This is a protected route!',
+    user: req.user,
+  })
+})
 
-export default router;
+export default router
