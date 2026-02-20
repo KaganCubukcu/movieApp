@@ -18,12 +18,11 @@ import { GENRES } from '../../utils/fakeData'
 
 const validationSchema = Yup.object({
   title: Yup.string().required('Title is required'),
-  director: Yup.string().required('Director is required'),
-  year: Yup.number()
-    .required('Year is required')
-    .min(1888, 'Year must be at least 1888')
-    .max(new Date().getFullYear(), 'Year cannot be in the future'),
-  genre: Yup.array().min(1, 'Select at least one genre').required('Genre is required'),
+  rating: Yup.number()
+    .required('Rating is required')
+    .min(0, 'Rating cannot be less than 0')
+    .max(10, 'Rating cannot exceed 10'),
+  release_date: Yup.string().required('Release date is required'),
   description: Yup.string(),
   poster: Yup.string(),
 })
@@ -32,9 +31,8 @@ const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
   const formik = useFormik({
     initialValues: {
       title: '',
-      director: '',
-      year: new Date().getFullYear(),
-      genre: [],
+      rating: 0,
+      release_date: new Date().toISOString().split('T')[0],
       description: '',
       poster: '',
     },
@@ -49,9 +47,10 @@ const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
     if (movie && mode === 'edit') {
       formik.setValues({
         title: movie.title || '',
-        director: movie.director || '',
-        year: movie.year || new Date().getFullYear(),
-        genre: movie.genre || [],
+        rating: movie.rating || 0,
+        release_date: movie.release_date
+          ? movie.release_date.split('T')[0]
+          : new Date().toISOString().split('T')[0],
         description: movie.description || '',
         poster: movie.poster || '',
       })
@@ -93,53 +92,30 @@ const MovieFormDialog = ({ open, onClose, onSubmit, movie, mode = 'add' }) => {
 
             <TextField
               fullWidth
-              id='director'
-              name='director'
-              label='Director'
-              value={formik.values.director}
+              id='rating'
+              name='rating'
+              label='Rating (0-10)'
+              type='number'
+              inputProps={{ step: 0.1, min: 0, max: 10 }}
+              value={formik.values.rating}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.director && Boolean(formik.errors.director)}
-              helperText={formik.touched.director && formik.errors.director}
+              error={formik.touched.rating && Boolean(formik.errors.rating)}
+              helperText={formik.touched.rating && formik.errors.rating}
             />
 
             <TextField
               fullWidth
-              id='year'
-              name='year'
-              label='Release Year'
-              type='number'
-              value={formik.values.year}
+              id='release_date'
+              name='release_date'
+              label='Release Date'
+              type='date'
+              InputLabelProps={{ shrink: true }}
+              value={formik.values.release_date}
               onChange={formik.handleChange}
               onBlur={formik.handleBlur}
-              error={formik.touched.year && Boolean(formik.errors.year)}
-              helperText={formik.touched.year && formik.errors.year}
-            />
-
-            <Autocomplete
-              multiple
-              id='genre'
-              options={GENRES}
-              freeSolo
-              value={formik.values.genre}
-              onChange={(event, newValue) => {
-                formik.setFieldValue('genre', newValue)
-              }}
-              renderTags={(value, getTagProps) =>
-                value.map((option, index) => {
-                  const { key, ...tagProps } = getTagProps({ index })
-                  return <Chip key={key} variant='outlined' label={option} {...tagProps} />
-                })
-              }
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label='Genres'
-                  placeholder='Select or type genre'
-                  error={formik.touched.genre && Boolean(formik.errors.genre)}
-                  helperText={formik.touched.genre && formik.errors.genre}
-                />
-              )}
+              error={formik.touched.release_date && Boolean(formik.errors.release_date)}
+              helperText={formik.touched.release_date && formik.errors.release_date}
             />
 
             <Box sx={{ border: '1px solid #c4c4c4', borderRadius: 1, p: 2 }}>

@@ -8,88 +8,41 @@ const AnalyticsDashboard = () => {
   const theme = useTheme()
 
   const stats = useMemo(() => {
-    const genreCounts = {}
     const yearCounts = {}
+    let totalRating = 0
+    let ratedMoviesCount = 0
 
     movies.forEach((movie) => {
-      if (movie.genre && Array.isArray(movie.genre)) {
-        movie.genre.forEach((g) => {
-          genreCounts[g] = (genreCounts[g] || 0) + 1
-        })
+      // Calculate Average Rating
+      if (movie.rating && typeof movie.rating === 'number') {
+        totalRating += movie.rating
+        ratedMoviesCount++
       }
 
-      if (movie.year) {
-        const decade = Math.floor(movie.year / 10) * 10
-        yearCounts[decade] = (yearCounts[decade] || 0) + 1
+      // Calculate Decoding using Release Date
+      if (movie.release_date) {
+        // Handle ISO strings from database
+        const releaseYear = new Date(movie.release_date).getFullYear()
+        if (!isNaN(releaseYear)) {
+          const decade = Math.floor(releaseYear / 10) * 10
+          yearCounts[decade] = (yearCounts[decade] || 0) + 1
+        }
       }
     })
 
-    const genreSeries = Object.values(genreCounts)
-    const genreLabels = Object.keys(genreCounts)
+    const avgRating = ratedMoviesCount > 0 ? (totalRating / ratedMoviesCount).toFixed(1) : 'N/A'
 
     const sortedDecades = Object.keys(yearCounts).sort()
     const yearSeries = sortedDecades.map((d) => yearCounts[d])
     const yearLabels = sortedDecades.map((d) => `${d}s`)
 
     return {
-      genreSeries,
-      genreLabels,
       yearSeries,
       yearLabels,
       totalMovies: movies.length,
-      topGenre:
-        genreLabels.length > 0
-          ? genreLabels.reduce((a, b) => (genreCounts[a] > genreCounts[b] ? a : b))
-          : 'N/A',
+      averageRating: avgRating,
     }
   }, [movies])
-
-  const genreOptions = {
-    labels: stats.genreLabels,
-    colors: [
-      theme.palette.primary.main,
-      theme.palette.secondary.main,
-      '#00E396',
-      '#FEB019',
-      '#FF4560',
-      '#775DD0',
-      '#3F51B5',
-      '#00BCD4',
-    ],
-    legend: {
-      position: 'bottom',
-      fontFamily: theme.typography.fontFamily,
-      labels: { colors: theme.palette.text.primary },
-    },
-    plotOptions: {
-      pie: {
-        donut: {
-          size: '65%',
-          labels: {
-            show: true,
-            total: {
-              show: true,
-              label: 'Genres',
-              color: theme.palette.text.secondary,
-              fontSize: '14px',
-              fontWeight: 600,
-            },
-          },
-        },
-      },
-    },
-    chart: {
-      fontFamily: theme.typography.fontFamily,
-      foreColor: theme.palette.text.primary,
-    },
-    tooltip: {
-      theme: theme.palette.mode,
-    },
-    dataLabels: {
-      enabled: true,
-      dropShadow: { enabled: false },
-    },
-  }
 
   const yearOptions = {
     chart: {
@@ -173,47 +126,14 @@ const AnalyticsDashboard = () => {
                   color='secondary'
                   sx={{ fontSize: '0.75rem', fontWeight: 700, letterSpacing: 1.2 }}
                 >
-                  Most Frequent Genre
+                  Average Rating
                 </Typography>
                 <Typography variant='h3' sx={{ fontWeight: 700, color: 'text.primary' }}>
-                  {stats.topGenre}
+                  {stats.averageRating ? `⭐ ${stats.averageRating}` : 'N/A'}
                 </Typography>
               </CardContent>
             </Card>
           </Stack>
-        </Grid>
-
-        {/* Genre Distribution */}
-        <Grid item xs={12} md={4}>
-          <Paper
-            elevation={2}
-            sx={{ p: 3, borderRadius: 3, height: '100%', display: 'flex', flexDirection: 'column' }}
-          >
-            <Typography
-              variant='subtitle1'
-              gutterBottom
-              sx={{
-                fontWeight: 700,
-                color: 'text.secondary',
-                textTransform: 'uppercase',
-                fontSize: '0.75rem',
-                letterSpacing: 1,
-              }}
-            >
-              Genre Distribution
-            </Typography>
-            <Box
-              sx={{ flexGrow: 1, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-            >
-              <Chart
-                options={genreOptions}
-                series={stats.genreSeries}
-                type='donut'
-                width='100%'
-                height={320}
-              />
-            </Box>
-          </Paper>
         </Grid>
 
         {/* Decade Distribution */}

@@ -53,9 +53,13 @@ const SortableRow = ({ movie, onDelete, onEdit }) => {
         <DragIndicatorIcon color='action' />
       </TableCell>
       <TableCell sx={{ fontWeight: 500 }}>{movie.title}</TableCell>
-      <TableCell>{movie.director}</TableCell>
-      <TableCell>{movie.year}</TableCell>
-      <TableCell>{movie.genre.join(', ')}</TableCell>
+      <TableCell
+        sx={{ maxWidth: 200, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}
+      >
+        {movie.description}
+      </TableCell>
+      <TableCell>{movie.release_date}</TableCell>
+      <TableCell>{movie.rating}</TableCell>
       <TableCell align='right'>
         <Tooltip title='Edit'>
           <IconButton onClick={() => onEdit(movie)} color='primary' size='small' sx={{ mr: 1 }}>
@@ -97,9 +101,9 @@ const MovieTable = ({ onDelete, onEdit }) => {
             <TableRow>
               <TableCell sx={{ width: 50 }} />
               <TableCell sx={{ fontWeight: 'bold' }}>Title</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Director</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Year</TableCell>
-              <TableCell sx={{ fontWeight: 'bold' }}>Genre</TableCell>
+              <TableCell sx={{ fontWeight: 'bold' }}>Description</TableCell>
+              <TableCell sx={{ fontWeight: 'bold' }}>Release Date</TableCell>
+              <TableCell sx={{ fontWeight: 'bold' }}>Rating</TableCell>
               <TableCell sx={{ fontWeight: 'bold', textAlign: 'right' }}>Actions</TableCell>
             </TableRow>
           </TableHead>

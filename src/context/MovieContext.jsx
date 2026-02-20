@@ -45,41 +45,62 @@ export const MovieProvider = ({ children }) => {
     fetchMovies()
   }, [user])
 
-  const reorderMovies = (sourceIndex, destinationIndex) => {
+  const reorderMovies = async (sourceIndex, destinationIndex) => {
     const result = Array.from(movies)
     const [removed] = result.splice(sourceIndex, 1)
     result.splice(destinationIndex, 0, removed)
 
     const updatedResult = result.map((movie, index) => ({
       ...movie,
-      order: index,
+      sort_order: index,
     }))
 
     setMovies(updatedResult)
-  }
 
-  const deleteMovie = (id) => {
-    setMovies((prev) => prev.filter((movie) => movie.id !== id))
-  }
-
-  const addMovie = (movie) => {
-    const newMovie = {
-      ...movie,
-      id: Date.now().toString(),
-      order: movies.length,
+    try {
+      for (const movie of updatedResult) {
+        await updateMovie(movie.id, { sort_order: movie.sort_order })
+      }
+    } catch (error) {
+      console.error('Failed to save new order to database', error)
     }
-    setMovies((prev) => [...prev, newMovie])
   }
 
-  const updateMovie = (updatedMovie) => {
-    setMovies((prev) => prev.map((movie) => (movie.id === updatedMovie.id ? updatedMovie : movie)))
+  const handleDeleteMovie = async (id) => {
+    try {
+      await deleteMovie(id)
+      setMovies((prev) => prev.filter((movie) => movie.id !== id))
+    } catch (error) {
+      console.error('Failed to delete movie', error)
+    }
   }
 
+  const handleAddMovie = async (movie) => {
+    try {
+      const data = await createMovie(movie)
+      setMovies((prev) => [...prev, data.movie])
+    } catch (error) {
+      console.error('Failed to add movie', error)
+    }
+  }
+
+  const handleUpdateMovie = async (updatedMovie) => {
+    try {
+      const data = await updateMovie(updatedMovie.id, updatedMovie)
+      setMovies((prev) => prev.map((movie) => (movie.id === updatedMovie.id ? data.movie : movie)))
+    } catch (error) {
+      console.error('Failed to update movie', error)
+    }
+  }
   const value = {
     movies,
     loading,
     viewMode,
     setViewMode,
+    reorderMovies,
+    deleteMovie: handleDeleteMovie,
+    addMovie: handleAddMovie,
+    updateMovie: handleUpdateMovie,
   }
 
   return <MovieContext.Provider value={value}>{children}</MovieContext.Provider>

@@ -68,12 +68,18 @@ const MovieCard = ({
           {movie.title}
         </Typography>
         <Typography variant='body2' color='text.secondary' gutterBottom>
-          {movie.director} • {movie.year}
+          Release Date: {movie.release_date || 'Unknown'}
         </Typography>
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 2 }}>
-          {movie.genre.map((g) => (
-            <Chip key={g} label={g} size='small' variant='outlined' sx={{ fontSize: '0.7rem' }} />
-          ))}
+          {movie.rating && (
+            <Chip
+              label={`⭐ ${movie.rating}`}
+              size='small'
+              color='primary'
+              variant='outlined'
+              sx={{ fontSize: '0.8rem', fontWeight: 'bold' }}
+            />
+          )}
         </Box>
         <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 'auto', gap: 1 }}>
           <Tooltip title='Edit'>
